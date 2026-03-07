@@ -3,203 +3,476 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>2026年春节放假日历</title>
+    <title>玄机命理雅鉴</title>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        :root {
+            --paper: #f6f1e7;
+            --ink: #2d261f;
+            --deep: #5e1f1b;
+            --line: #d8c8aa;
+            --gold: #8d6a35;
+            --panel: #fffaf1;
+            --panel-soft: #fdf7eb;
+            --muted: #6b6257;
         }
+
         body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-            background: linear-gradient(135deg, #ff6b6b 0%, #feca57 100%);
             min-height: 100vh;
-            padding: 40px 20px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
+            font-family: "Noto Serif SC", "Songti SC", "STSong", "PingFang SC", "Microsoft YaHei", serif;
+            color: var(--ink);
+            background:
+                radial-gradient(circle at 25% 0%, rgba(141,106,53,.08), transparent 55%),
+                radial-gradient(circle at 100% 10%, rgba(94,31,27,.1), transparent 40%),
+                var(--paper);
+            padding: 14px;
+            line-height: 1.65;
         }
-        .container {
-            background: white;
-            border-radius: 20px;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
-            max-width: 600px;
-            width: 100%;
+
+        .app {
+            max-width: 1120px;
+            margin: 0 auto;
+            border: 1px solid #cdb89a;
+            border-radius: 16px;
+            background: linear-gradient(180deg, rgba(255,250,241,.97), rgba(250,241,226,.97));
+            box-shadow: 0 18px 45px rgba(55, 33, 21, .15);
             overflow: hidden;
+            position: relative;
         }
-        .header {
-            background: linear-gradient(135deg, #c0392b 0%, #e74c3c 100%);
-            padding: 40px 30px;
+
+        .app::before,
+        .app::after {
+            content: "";
+            position: absolute;
+            width: 72px;
+            height: 72px;
+            border: 2px solid rgba(141,106,53,.45);
+            pointer-events: none;
+        }
+
+        .app::before { top: 12px; left: 12px; border-right: none; border-bottom: none; }
+        .app::after { right: 12px; bottom: 12px; border-left: none; border-top: none; }
+
+        .hero {
+            padding: 24px 18px 22px;
+            background:
+                linear-gradient(90deg, rgba(78,22,19,.95), rgba(110,31,27,.92));
+            color: #f5e6c7;
+            border-bottom: 1px solid rgba(217,194,151,.5);
+        }
+
+        .hero h1 {
             text-align: center;
-        }
-        .header h1 {
-            color: #ffd700;
-            font-size: 2.5rem;
+            font-size: clamp(1.35rem, 5.1vw, 2rem);
+            letter-spacing: .08em;
             margin-bottom: 10px;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            font-weight: 600;
         }
-        .header .subtitle {
-            color: white;
-            font-size: 1.2rem;
-            opacity: 0.9;
+
+        .hero p {
+            font-size: .95rem;
+            color: #f7eedf;
+            opacity: .95;
         }
-        .header .year {
-            color: #ffd700;
-            font-size: 3rem;
-            font-weight: bold;
-            margin: 20px 0;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+
+        .hero-meta {
+            margin-top: 12px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
         }
-        .zodiac {
-            color: #ffd700;
-            font-size: 1.5rem;
-            margin-top: 10px;
+
+        .badge {
+            border: 1px solid rgba(239,220,184,.55);
+            color: #f7e9cf;
+            border-radius: 999px;
+            padding: 4px 10px;
+            font-size: .78rem;
+            background: rgba(255,255,255,.06);
         }
-        .content {
-            padding: 30px;
-        }
-        .section {
-            margin-bottom: 30px;
-        }
-        .section-title {
-            color: #c0392b;
-            font-size: 1.3rem;
-            margin-bottom: 15px;
-            padding-bottom: 10px;
-            border-bottom: 2px solid #feca57;
-        }
-        .calendar {
+
+        .layout {
+            padding: 14px;
             display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 10px;
+            grid-template-columns: 1fr;
+            gap: 14px;
         }
-        .day-card {
-            background: linear-gradient(135deg, #fff5e6 0%, #fff 100%);
-            border: 2px solid #feca57;
+
+        .panel {
+            background: var(--panel);
+            border: 1px solid #e0cfb2;
             border-radius: 12px;
-            padding: 15px;
+            padding: 14px;
+        }
+
+        .panel h2 {
+            color: var(--deep);
+            font-size: 1.05rem;
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 1px dashed #d1b992;
+        }
+
+        .form-group { margin-bottom: 10px; }
+
+        label {
+            display: block;
+            color: var(--muted);
+            margin-bottom: 6px;
+            font-size: .9rem;
+        }
+
+        input, select {
+            width: 100%;
+            border: 1px solid #d7c2a0;
+            background: #fffdf8;
+            color: var(--ink);
+            border-radius: 9px;
+            font-size: .95rem;
+            padding: 10px 11px;
+            outline: none;
+            font-family: inherit;
+        }
+
+        input:focus, select:focus {
+            border-color: #a88450;
+            box-shadow: 0 0 0 3px rgba(168,132,80,.17);
+        }
+
+        .btn {
+            width: 100%;
+            margin-top: 6px;
+            border: 1px solid #8b6336;
+            border-radius: 10px;
+            padding: 10px 12px;
+            font-weight: 600;
+            color: #fff3de;
+            cursor: pointer;
+            background: linear-gradient(180deg, #8d6a35, #6f4d24);
+            font-family: inherit;
+        }
+
+        .tips, .warn {
+            margin-top: 10px;
+            color: var(--muted);
+            font-size: .82rem;
+        }
+
+        .results { display: grid; gap: 12px; }
+        .grid { display: grid; gap: 12px; grid-template-columns: 1fr; }
+
+        .item h3 {
+            color: #5f2c23;
+            font-size: .98rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 9px;
+        }
+
+        .tag {
+            padding: 3px 9px;
+            border-radius: 999px;
+            border: 1px solid #d8be90;
+            color: #7f5f2c;
+            font-size: .72rem;
+            background: #f8efdc;
+            white-space: nowrap;
+        }
+
+        .item ul { list-style: none; display: grid; gap: 8px; }
+
+        .item li {
+            background: var(--panel-soft);
+            border-left: 3px solid #b38b52;
+            border-radius: 8px;
+            padding: 8px 9px;
+            font-size: .9rem;
+        }
+
+        .item li strong { color: #4f231d; }
+
+        .lucky {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 8px;
+        }
+
+        .lucky div {
+            border: 1px solid #dec79f;
+            border-radius: 9px;
+            background: #fff8eb;
+            padding: 10px;
             text-align: center;
-            transition: transform 0.3s, box-shadow 0.3s;
+            font-size: .9rem;
         }
-        .day-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
-        }
-        .day-card .date {
-            font-size: 1.1rem;
-            color: #c0392b;
-            font-weight: bold;
-        }
-        .day-card .name {
-            font-size: 1.3rem;
-            color: #333;
-            margin-top: 5px;
-        }
-        .day-card .lunar {
-            color: #666;
-            font-size: 0.9rem;
-            margin-top: 5px;
-        }
-        .day-card.highlight {
-            background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%);
-            border-color: #e17055;
-        }
-        .note {
-            background: #f8f9fa;
-            border-left: 4px solid #e74c3c;
-            padding: 15px;
-            margin-top: 20px;
-            border-radius: 5px;
-        }
-        .note p {
-            color: #666;
-            line-height: 1.6;
-            margin: 5px 0;
-        }
-        .footer {
+
+        .footer-note {
+            border-top: 1px solid #ddcbaf;
+            color: #6b6257;
             text-align: center;
-            padding: 20px;
-            background: #f8f9fa;
-            color: #666;
-            font-size: 0.9rem;
+            font-size: .82rem;
+            padding: 11px 16px 13px;
+            background: rgba(255,245,227,.7);
         }
-        @media (max-width: 480px) {
-            .header h1 {
-                font-size: 1.8rem;
-            }
-            .header .year {
-                font-size: 2rem;
-            }
-            .calendar {
-                grid-template-columns: 1fr;
-            }
+
+        @media (min-width: 900px) {
+            body { padding: 24px; }
+            .layout { grid-template-columns: 330px 1fr; padding: 20px; gap: 18px; }
+            .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+            .full { grid-column: 1 / -1; }
+            .lucky { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+            .hero { padding: 28px 26px; }
+            .hero p { text-align: center; font-size: .96rem; }
+            .hero-meta { justify-content: center; }
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <div class="header">
-            <div class="year">2026</div>
-            <h1>春节放假日历</h1>
-            <div class="subtitle">农历丙午年 马年</div>
-            <div class="zodiac">🐎</div>
+<div class="app">
+    <header class="hero">
+        <h1>玄机命理雅鉴</h1>
+        <p>输入姓名与出生日期，生成多维度趣味解读：姓氏源流、名字寓意、生辰八字、生肖命势、灵数星象、创意诗联与分享卡片。</p>
+        <div class="hero-meta">
+            <span class="badge">国风雅致 · 庄重典雅</span>
+            <span class="badge">移动端友好</span>
+            <span class="badge">仅供文化娱乐</span>
         </div>
-        <div class="content">
-            <div class="section">
-                <div class="section-title">放假安排</div>
-                <div class="calendar">
-                    <div class="day-card highlight">
-                        <div class="date">1月28日</div>
-                        <div class="name">除夕</div>
-                        <div class="lunar">十二月廿九</div>
-                    </div>
-                    <div class="day-card">
-                        <div class="date">1月29日</div>
-                        <div class="name">春节</div>
-                        <div class="lunar">正月初一</div>
-                    </div>
-                    <div class="day-card">
-                        <div class="date">1月30日</div>
-                        <div class="name">初二</div>
-                        <div class="lunar">正月初二</div>
-                    </div>
-                    <div class="day-card">
-                        <div class="date">1月31日</div>
-                        <div class="name">初三</div>
-                        <div class="lunar">正月初三</div>
-                    </div>
-                    <div class="day-card">
-                        <div class="date">2月1日</div>
-                        <div class="name">初四</div>
-                        <div class="lunar">正月初四</div>
-                    </div>
-                    <div class="day-card">
-                        <div class="date">2月2日</div>
-                        <div class="name">初五</div>
-                        <div class="lunar">正月初五</div>
-                    </div>
-                    <div class="day-card">
-                        <div class="date">2月3日</div>
-                        <div class="name">初六</div>
-                        <div class="lunar">正月初六</div>
-                    </div>
-                    <div class="day-card">
-                        <div class="date">2月4日</div>
-                        <div class="name">初七</div>
-                        <div class="lunar">正月初七</div>
-                    </div>
-                </div>
+    </header>
+
+    <main class="layout">
+        <section class="panel">
+            <h2>命主信息录入</h2>
+            <div class="form-group">
+                <label for="name">姓名</label>
+                <input id="name" value="李清禾" maxlength="12" placeholder="例如：王若曦">
             </div>
-            <div class="note">
-                <p><strong>📌 温馨提示：</strong></p>
-                <p>• 2026年春节放假时间：1月28日（除夕）至2月4日（初七），共8天</p>
-                <p>• 2月7日（周六）、2月8日（周日）为调休工作日</p>
-                <p>• 提前祝大家新春快乐，万事如意！</p>
+            <div class="form-group">
+                <label for="date">出生日期</label>
+                <input id="date" type="date" value="1996-08-17">
             </div>
-        </div>
-        <div class="footer">
-            新春大吉 · 马到成功
-        </div>
-    </div>
+            <div class="form-group">
+                <label for="time">出生时辰（可选）</label>
+                <select id="time">
+                    <option value="未知">未知</option>
+                    <option>子时(23:00-00:59)</option><option>丑时(01:00-02:59)</option>
+                    <option>寅时(03:00-04:59)</option><option>卯时(05:00-06:59)</option>
+                    <option>辰时(07:00-08:59)</option><option>巳时(09:00-10:59)</option>
+                    <option>午时(11:00-12:59)</option><option>未时(13:00-14:59)</option>
+                    <option>申时(15:00-16:59)</option><option>酉时(17:00-18:59)</option>
+                    <option>戌时(19:00-20:59)</option><option>亥时(21:00-22:59)</option>
+                </select>
+            </div>
+            <button class="btn" id="analyzeBtn">开卷生成命理报告</button>
+            <p class="tips">报告模块：姓氏来源、名字寓意、生辰八字、生肖趋势、多维命理、职业与爱情、幸运元素、创意诗文、分享卡片。</p>
+            <p class="warn">说明：本页面内容根据规则进行趣味生成，不构成任何现实决策建议。</p>
+        </section>
+
+        <section class="results" id="results"></section>
+    </main>
+
+    <div class="footer-note">知命不执命，修心即是运。—— 玄机命理雅鉴</div>
+</div>
+
+<script>
+    const tianGan = ["甲","乙","丙","丁","戊","己","庚","辛","壬","癸"];
+    const diZhi = ["子","丑","寅","卯","辰","巳","午","未","申","酉","戌","亥"];
+    const zodiac = ["鼠","牛","虎","兔","龙","蛇","马","羊","猴","鸡","狗","猪"];
+    const zodiacTraits = {
+        "鼠":"机敏细腻，擅长捕捉信息机会。", "牛":"务实沉稳，重承诺与长期积累。", "虎":"行动力强，具备领导与开拓气质。",
+        "兔":"温和有礼，社交中富有同理心。", "龙":"气场明亮，适合承担关键角色。", "蛇":"思考深邃，洞察力与策略感较强。",
+        "马":"自由外向，执行速度快。", "羊":"审美与共情力好，团队润滑剂。", "猴":"学习能力强，变化中能找到新机会。",
+        "鸡":"条理清晰，擅长细节管理。", "狗":"重义守信，适合长期关系协作。", "猪":"包容乐观，资源整合能力突出。"
+    };
+    const surnameDB = {
+        "李": { origin: "嬴姓之后，唐朝皇姓使李姓广泛传播", hall: "陇西堂", celeb: "李白、李时珍", story: "民间常以“桃李满天下”寄寓文脉传承" },
+        "王": { origin: "源于姬姓与子姓，古代王族后裔常用", hall: "太原堂", celeb: "王羲之、王阳明", story: "常见“王谢风流”典故，强调门第与学养" },
+        "张": { origin: "源于黄帝后裔挥公，始于弓长之官", hall: "清河堂", celeb: "张良、张衡", story: "“百忍堂”故事突出家风与包容" },
+        "陈": { origin: "源于妫姓陈国后裔", hall: "颍川堂", celeb: "陈寿、陈独秀", story: "“陈蕃下榻”象征礼贤下士" },
+        "刘": { origin: "源于祁姓与姬姓支系", hall: "彭城堂", celeb: "刘邦、刘禹锡", story: "“汉室宗亲”文化意象非常鲜明" },
+        "赵": { origin: "嬴姓赵氏，战国赵国王族传承", hall: "天水堂", celeb: "赵匡胤、赵孟頫", story: "“黄袍加身”常被用于讲述机运与担当" }
+    };
+
+    const textSeeds = ["启明","润泽","青云","远舟","闻道","怀璧","观澜","星阑","拂晓","知行"];
+    const fortuneImages = ["雾中见峰，先缓后昂","春木逢雨，渐入佳境","江河汇海，贵在持续","明灯照路，逢人得助","弓满待发，蓄势而成"];
+    const quotes = ["心定则运定，行稳而致远。","一念向善，百事可期。","藏锋守拙，时来则发。","与其问命，不如修心。","凡事尽心，余者交给时间。"];
+
+    function hashCode(str) {
+        return [...str].reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
+    }
+
+    function generate(name, dateStr, timeBranch) {
+        const date = new Date(dateStr);
+        const y = date.getFullYear(), m = date.getMonth() + 1, d = date.getDate();
+        const seed = hashCode(name) + y + m * 9 + d * 17 + hashCode(timeBranch);
+        const surname = name.charAt(0);
+        const surnameInfo = surnameDB[surname] || {
+            origin: "姓氏历史悠久，可能由封地、官职或祖先名号演变而来",
+            hall: "传承堂号可结合家谱进一步核实",
+            celeb: "各时期均有同姓才俊",
+            story: "家族故事多与迁徙、立业和家风传承相关"
+        };
+
+        const yearGan = tianGan[(y - 4) % 10];
+        const yearZhi = diZhi[(y - 4) % 12];
+        const monthGan = tianGan[(y * 2 + m) % 10], monthZhi = diZhi[(m + 1) % 12];
+        const dayGan = tianGan[(Math.floor(date.getTime() / 86400000) + 40) % 10], dayZhi = diZhi[(Math.floor(date.getTime() / 86400000) + 10) % 12];
+        const hourIdx = Math.max(0, diZhi.findIndex(z => timeBranch.includes(z)));
+        const hourGan = tianGan[(dayGan.charCodeAt(0) + hourIdx) % 10], hourZhi = diZhi[hourIdx];
+
+        const elementMap = { "甲":"木","乙":"木","丙":"火","丁":"火","戊":"土","己":"土","庚":"金","辛":"金","壬":"水","癸":"水" };
+        const elements = [yearGan, monthGan, dayGan, hourGan].map(g => elementMap[g]);
+        const count = { "金":0,"木":0,"水":0,"火":0,"土":0 };
+        elements.forEach(e => count[e]++);
+        const weakest = Object.entries(count).sort((a,b)=>a[1]-b[1])[0][0];
+        const strongest = Object.entries(count).sort((a,b)=>b[1]-a[1])[0][0];
+
+        const zodiacSign = zodiac[(y - 4) % 12];
+        const lifeNum = [...`${y}${m}${d}`].reduce((s,n)=>s+Number(n),0);
+        const reducedLife = (lifeNum % 9) || 9;
+        const signs = [
+            { n: "摩羯座", from: "12-22", to: "01-19" }, { n: "水瓶座", from: "01-20", to: "02-18" },
+            { n: "双鱼座", from: "02-19", to: "03-20" }, { n: "白羊座", from: "03-21", to: "04-19" },
+            { n: "金牛座", from: "04-20", to: "05-20" }, { n: "双子座", from: "05-21", to: "06-21" },
+            { n: "巨蟹座", from: "06-22", to: "07-22" }, { n: "狮子座", from: "07-23", to: "08-22" },
+            { n: "处女座", from: "08-23", to: "09-22" }, { n: "天秤座", from: "09-23", to: "10-23" },
+            { n: "天蝎座", from: "10-24", to: "11-22" }, { n: "射手座", from: "11-23", to: "12-21" }
+        ];
+        const md = `${String(m).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
+        let astro = "摩羯座";
+        for (const s of signs) {
+            if (s.from <= s.to ? (md >= s.from && md <= s.to) : (md >= s.from || md <= s.to)) { astro = s.n; break; }
+        }
+
+        const chars = [...name.slice(1)]
+            .map(ch => `${ch}：可引申为${textSeeds[(ch.charCodeAt(0)+seed)%textSeeds.length]}之象，寓意向上生长。`)
+            .join(" ");
+
+        const luckyNums = [1,3,6,8,9].sort(()=>0.5-((seed%100)/100)).slice(0,3);
+        const colors = ["青绿色","月白色","金杏色","绛紫色","海蓝色"];
+        const directions = ["东南","正南","西北","正东","东北"];
+
+        return {
+            surname: surnameInfo,
+            nameMeaning: chars || "名字整体音律平衡，兼具文雅与行动感。",
+            bazi: `${yearGan}${yearZhi} · ${monthGan}${monthZhi} · ${dayGan}${dayZhi} · ${hourGan}${hourZhi}`,
+            wuxing: `五行分布：金${count["金"]} 木${count["木"]} 水${count["水"]} 火${count["火"]} 土${count["土"]}`,
+            yongshen: `当前命盘偏${strongest}，宜补${weakest}元素（喜用神倾向：${weakest}）。`,
+            zodiac: zodiacSign,
+            zodiacText: zodiacTraits[zodiacSign],
+            zodiacYear: `${zodiacSign}年本命主题：守节奏、重健康、慎冲动投资。`,
+            social: `与属${zodiac[(y+2)%12]}、${zodiac[(y+8)%12]}的人配合易出成果；与属${zodiac[(y+5)%12]}者相处需多沟通边界。`,
+            lifeNum: `生命灵数 ${reducedLife}：适合用“长期主义 + 周期复盘”推进目标。`,
+            astro: `${astro}：你在关系中追求真诚，在工作上重视成就感与掌控度。`,
+            career: `职业倾向：${["产品策划/品牌","教育咨询/研究","内容创作/设计","运营管理/商业分析","技术研发/系统构建"][seed%5]}。`,
+            love: `爱情运势：${["先朋友后恋人更稳","宜慢热观察价值观","适合共同成长型关系","高质量陪伴能快速升温","主动表达会迎来转机"][seed%5]}。`,
+            lucky: { num: luckyNums.join("、"), color: colors[seed % colors.length], dir: directions[seed % directions.length] },
+            celebrity: `历史同名参考：${surname}${["白","苏","辙","轼","飞","云","兰"][seed % 7]}（示例名）——可对比其时代形象塑造你的个人标签。`,
+            poem: `${name.charAt(0)}风入梦千山明，\n${name.charAt(1) || "清"}泉照影照初心，\n${name.charAt(2) || "禾"}木逢春抽新绿，\n行稳致远自成名。`,
+            couplet: `上联：一字立心观世路\n下联：半生修己定乾坤\n横批：知命不惧`,
+            sign: quotes[seed % quotes.length],
+            portrait: fortuneImages[seed % fortuneImages.length],
+            share: `#玄机命理报告# ${name} | 八字：${yearGan}${yearZhi}/${monthGan}${monthZhi}/${dayGan}${dayZhi}/${hourGan}${hourZhi} | 幸运色：${colors[seed % colors.length]}，幸运数：${luckyNums.join("/")}。`
+        };
+    }
+
+    function render(data, name) {
+        const el = document.getElementById("results");
+        el.innerHTML = `
+            <div class="grid">
+                <article class="panel item">
+                    <h3>姓氏来源与历史 <span class="tag">宗谱</span></h3>
+                    <ul>
+                        <li><strong>郡望堂号：</strong>${data.surname.hall}</li>
+                        <li><strong>起源脉络：</strong>${data.surname.origin}</li>
+                        <li><strong>历史名人：</strong>${data.surname.celeb}</li>
+                        <li><strong>家族典故：</strong>${data.surname.story}</li>
+                    </ul>
+                </article>
+
+                <article class="panel item">
+                    <h3>名字寓意分析 <span class="tag">文字学</span></h3>
+                    <ul>
+                        <li><strong>字义与文化：</strong>${data.nameMeaning}</li>
+                        <li><strong>现代流行度：</strong>整体风格偏“清雅+新中式”，易形成辨识度。</li>
+                        <li><strong>命名建议：</strong>社交昵称可用“${name.slice(1) || "知行"}”强化记忆点。</li>
+                    </ul>
+                </article>
+
+                <article class="panel item">
+                    <h3>生辰八字排盘 <span class="tag">干支</span></h3>
+                    <ul>
+                        <li><strong>四柱：</strong>${data.bazi}</li>
+                        <li><strong>五行分析：</strong>${data.wuxing}</li>
+                        <li><strong>喜用神：</strong>${data.yongshen}</li>
+                    </ul>
+                </article>
+
+                <article class="panel item">
+                    <h3>生肖命运解读 <span class="tag">生肖</span></h3>
+                    <ul>
+                        <li><strong>生肖特质：</strong>${data.zodiac} · ${data.zodiacText}</li>
+                        <li><strong>本命年提示：</strong>${data.zodiacYear}</li>
+                        <li><strong>互动关系：</strong>${data.social}</li>
+                    </ul>
+                </article>
+
+                <article class="panel item">
+                    <h3>多维度命理 <span class="tag">跨系统</span></h3>
+                    <ul>
+                        <li>${data.lifeNum}</li>
+                        <li>${data.astro}</li>
+                        <li><strong>五行命格补充：</strong>适合用习惯系统补足短板元素。</li>
+                    </ul>
+                </article>
+
+                <article class="panel item">
+                    <h3>扩展趋势 <span class="tag">成长</span></h3>
+                    <ul>
+                        <li><strong>职业倾向：</strong>${data.career}</li>
+                        <li><strong>爱情运势：</strong>${data.love}</li>
+                        <li><strong>同名名人对比：</strong>${data.celebrity}</li>
+                    </ul>
+                </article>
+
+                <article class="panel item full">
+                    <h3>今日幸运元素 <span class="tag">每日</span></h3>
+                    <div class="lucky">
+                        <div>幸运数字<br><strong>${data.lucky.num}</strong></div>
+                        <div>幸运颜色<br><strong>${data.lucky.color}</strong></div>
+                        <div>幸运方位<br><strong>${data.lucky.dir}</strong></div>
+                    </div>
+                </article>
+
+                <article class="panel item full">
+                    <h3>创意内容生成 <span class="tag">文创</span></h3>
+                    <ul>
+                        <li><strong>藏头诗：</strong><br>${data.poem.replaceAll("\n","<br>")}</li>
+                        <li><strong>专属对联：</strong><br>${data.couplet.replaceAll("\n","<br>")}</li>
+                        <li><strong>个人签文：</strong>${data.sign}</li>
+                        <li><strong>命运画像：</strong>${data.portrait}</li>
+                    </ul>
+                </article>
+
+                <article class="panel item full">
+                    <h3>社交媒体分享卡片文案 <span class="tag">Share</span></h3>
+                    <ul><li>${data.share}</li></ul>
+                </article>
+            </div>
+        `;
+    }
+
+    function run() {
+        const name = document.getElementById("name").value.trim();
+        const date = document.getElementById("date").value;
+        const time = document.getElementById("time").value;
+        if (!name || !date) return;
+        render(generate(name, date, time), name);
+    }
+
+    document.getElementById("analyzeBtn").addEventListener("click", run);
+    run();
+</script>
 </body>
 </html>
